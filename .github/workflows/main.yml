@@ -1,4 +1,4 @@
-name: Build New200013 XPlayer Pro 4K Next-Gen APK (Gradle 8.9)
+name: Build New200013 XPlayer Pro 4K OLED APK (v35)
 
 on:
   push:
@@ -79,6 +79,6 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: New200013-XPlayer-Pro-4K-NextGen-APK
+          name: New200013-XPlayer-Pro-4K-OLED-v35-APK
           path: apk_out/*.apk
           if-no-files-found: error
