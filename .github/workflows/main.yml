@@ -1,4 +1,4 @@
-name: Build New200013 WhiteVLC 4K Booster APK
+name: Build New200013 XPlayer Pro 4K Next-Gen APK (Gradle 8.9)
 
 on:
   push:
@@ -30,21 +30,19 @@ jobs:
         run: |
           set -e
           mkdir -p build_src
-          TARGET_ZIP="New200013-WhiteVLC-4K-Booster-24MB-v28-APK.zip"
-
-          if [ -f "$TARGET_ZIP" ]; then
-            echo "Extracting $TARGET_ZIP..."
-            unzip -q -o "$TARGET_ZIP" -d build_src
-          elif [ -f "app/build.gradle.kts" ] || [ -f "app/build.gradle" ]; then
+          if [ -f "app/build.gradle.kts" ] || [ -f "app/build.gradle" ]; then
             echo "Detected Android project at repository root."
             cp -R . build_src/
           else
             ZIP_FOUND=$(ls -t *.zip 2>/dev/null | head -n 1 || true)
+            if [ -z "$ZIP_FOUND" ]; then
+              ZIP_FOUND=$(find . -maxdepth 3 -name "*.zip" | head -n 1 || true)
+            fi
             if [ -n "$ZIP_FOUND" ]; then
-              echo "Extracting fallback archive: $ZIP_FOUND"
+              echo "Extracting archive: $ZIP_FOUND"
               unzip -q -o "$ZIP_FOUND" -d build_src
             else
-              echo "Error: $TARGET_ZIP not found!"
+              echo "Error: No Android project or ZIP found!"
               exit 1
             fi
           fi
@@ -60,12 +58,8 @@ jobs:
           fi
 
           cd build_src
-          if [ -f "./gradlew" ]; then
-            chmod +x gradlew
-          else
-            gradle wrapper --gradle-version 8.7 --distribution-type bin
-            chmod +x gradlew
-          fi
+          gradle wrapper --gradle-version 8.9 --distribution-type bin
+          chmod +x gradlew
 
       - name: Build Debug APK
         shell: bash
@@ -85,6 +79,6 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: New200013-WhiteVLC-4K-Booster-24MB-v28-APK
+          name: New200013-XPlayer-Pro-4K-NextGen-APK
           path: apk_out/*.apk
           if-no-files-found: error
